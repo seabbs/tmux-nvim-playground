@@ -1,0 +1,5 @@
+Package: playground
+Title: tmux and nvim Playground
+Version: 0.0.1
+Description: A playground for practising tmux and nvim commands.
+License: MIT
