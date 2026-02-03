@@ -241,6 +241,38 @@ feat-done new-model
 
 List all worktrees.
 
+### `agent [name]`
+
+Start or attach to an agent-only session (just happy).
+
+```bash
+agent epinowcast      # Named project
+agent                 # Auto-detect from git/directory
+```
+
+### `agent-to-proj`
+
+Convert current agent session to full project layout.
+Run from within an agent session to add nvim and repl panes.
+
+### `projects`
+
+List active project sessions (non-agent).
+
+### `agents`
+
+List active agent sessions.
+
+### `mtmux [filter]`
+
+Combined session overview.
+
+```bash
+mtmux           # Show all sessions
+mtmux projects  # Show projects only
+mtmux agents    # Show agents only
+```
+
 ---
 
 ## Practice Exercises

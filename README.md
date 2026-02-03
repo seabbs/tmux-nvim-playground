@@ -55,30 +55,31 @@ brew install starship
    - `~/.config/nvim/` (LazyVim recommended)
    - `~/.config/tmuxinator/project.yml`
 
-4. Add shell functions to `~/.zshrc`:
-
-```bash
-# Start project session
-proj() {
-  local project="$1"
-  if tmux has-session -t "$project" 2>/dev/null; then
-    tmux attach -t "$project"
-  else
-    tmuxinator start project "$project"
-  fi
-}
-```
+4. Add shell functions to `~/.zshrc` (or source `~/.config/zsh/claude-aliases.zsh`)
 
 ## Usage
 
 ```bash
-# Start the playground
+# Start full project session (nvim + happy + repl)
 proj tmux-nvim-playground
 
-# Or manually
-cd ~/code/tmux-nvim-playground
-tmux new -s playground
+# Start agent-only session (just happy)
+agent tmux-nvim-playground
+
+# Auto-detect project from current directory
+agent
 ```
+
+## Session Management
+
+| Command | Description |
+|---------|-------------|
+| `proj <name>` | Start/attach full project session |
+| `agent [name]` | Start/attach agent-only session |
+| `agent-to-proj` | Convert agent session to project layout |
+| `projects` | List active project sessions |
+| `agents` | List active agent sessions |
+| `mtmux` | Combined session overview |
 
 ## Files
 
